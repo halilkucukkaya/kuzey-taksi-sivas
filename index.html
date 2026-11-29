@@ -349,9 +349,7 @@
   .gezi-yer{position:absolute;left:12px;top:12px;background:rgba(11,20,36,.82);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
   .gezi-ic{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
   .gezi-ic h3{font-size:1.08rem;font-weight:800;letter-spacing:-.01em;line-height:1.3}
-  .gezi-ic p{color:var(--soluk);font-size:.92rem;margin:8px 0 16px;flex:1}
-  .gezi-git{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:#9a7300}
-  .gezi-git:hover{color:var(--yazi)}
+  .gezi-ic p{color:var(--soluk);font-size:.92rem;margin:8px 0 0;flex:1}
   .kaynak{margin-top:28px;font-size:.78rem;color:#8a93a5;line-height:1.7}
   .kaynak a{text-decoration:underline}
 
@@ -391,8 +389,6 @@
   .yildiz{color:var(--sari)}
   .galeri a,.gezi-foto{background:var(--kart);border-color:var(--cizgi)}
   .gezi-yer{background:rgba(11,20,36,.88)}
-  .gezi-git{color:var(--sari)}
-  .gezi-git:hover{color:#fff}
   .kaynak{color:#97a3b8}
   .kaynak a{color:#c7cfdd}
   details{border-color:var(--cizgi)}
@@ -511,6 +507,36 @@
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   a,button{-webkit-tap-highlight-color:rgba(255,196,0,.25)}
   .galeri img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ===== Üst bölüm: dönen silik Sivas fotoğrafları (yalnız CSS) ===== */
+  .hero{isolation:isolate}
+  .hero-slayt{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .hero-slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.75);animation:slayt 36s linear infinite;will-change:opacity,transform}
+  .hero-slayt img:nth-child(1){animation-delay:0s}
+  .hero-slayt img:nth-child(2){animation-delay:6s}
+  .hero-slayt img:nth-child(3){animation-delay:12s}
+  .hero-slayt img:nth-child(4){animation-delay:18s}
+  .hero-slayt img:nth-child(5){animation-delay:24s}
+  .hero-slayt img:nth-child(6){animation-delay:30s}
+  @keyframes slayt{
+    0%{opacity:0;transform:scale(1.1)}
+    3%{opacity:1}
+    16.67%{opacity:1}
+    19.67%{opacity:0;transform:scale(1)}
+    100%{opacity:0;transform:scale(1)}
+  }
+  .hero-slayt::after{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 480px at 85% 10%,rgba(255,196,0,.14),transparent 60%),
+      linear-gradient(90deg,rgba(11,20,36,.90) 0%,rgba(11,20,36,.76) 45%,rgba(11,20,36,.58) 100%),
+      linear-gradient(180deg,rgba(11,20,36,.35),rgba(11,20,36,.85))}
+  @media(max-width:960px){
+    .hero-slayt::after{background:linear-gradient(180deg,rgba(11,20,36,.74),rgba(11,20,36,.88))}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero-slayt img{animation:none}
+    .hero-slayt img:first-child{opacity:1}
+  }
 </style>
 </head>
 <body>
@@ -558,6 +584,14 @@
 
 <main>
   <section class="hero">
+    <div class="hero-slayt" aria-hidden="true">
+      <img src="img/gezi/divrigi-600.webp" alt="" decoding="async" fetchpriority="low">
+      <img src="img/gezi/gok-medrese-600.webp" alt="" decoding="async" fetchpriority="low">
+      <img src="img/gezi/cifte-minareli-600.webp" alt="" decoding="async" fetchpriority="low">
+      <img src="img/gezi/gokpinar-600.webp" alt="" decoding="async" fetchpriority="low">
+      <img src="img/gezi/sifaiye-600.webp" alt="" decoding="async" fetchpriority="low">
+      <img src="img/gezi/kongre-600.webp" alt="" decoding="async" fetchpriority="low">
+    </div>
     <div class="kap hero-izgara">
       <div>
         <span class="durum"><i></i>Şu an hizmette · 7 gün 24 saat</span>
@@ -600,7 +634,6 @@
           <div class="gezi-ic">
             <h3>Divriği Ulu Camii ve Darüşşifası</h3>
             <p>1228&#x27;de Mengücekli Ahmed Şah ve eşi Turan Melek Sultan tarafından yaptırıldı. Dantel gibi işlenmiş taş kapılarıyla 1985&#x27;te Türkiye&#x27;den UNESCO Dünya Mirası Listesi&#x27;ne giren ilk eserlerdendir.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20Divri%C4%9Fi%20Ulu%20Camii%27ne%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -608,7 +641,6 @@
           <div class="gezi-ic">
             <h3>Gök Medrese</h3>
             <p>1271&#x27;de Selçuklu veziri Sahip Ata Fahreddin Ali yaptırdı. Adını minarelerini süsleyen mavi (gök) çinilerden alır; taç kapısı Selçuklu taş işçiliğinin en güzel örneklerindendir.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20G%C3%B6k%20Medrese%27ye%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -616,7 +648,6 @@
           <div class="gezi-ic">
             <h3>Çifte Minareli Medrese</h3>
             <p>1271&#x27;de İlhanlı veziri Şemseddin Cüveyni tarafından yaptırıldı. Bugün görkemli cephesi ve iki zarif minaresi ayakta; Sivas&#x27;ın simgesi olarak şehir meydanında hemen göze çarpar.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20%C3%87ifte%20Minareli%20Medrese%27ye%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -624,7 +655,6 @@
           <div class="gezi-ic">
             <h3>Şifaiye Medresesi</h3>
             <p>1217-18&#x27;de Selçuklu Sultanı I. İzzeddin Keykavus&#x27;un darüşşifa (hastane) olarak yaptırdığı yapı; sultanın türbesi de buradadır. Avlusundaki çay bahçesi şehrin sevilen mola noktalarındandır.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20%C5%9Eifaiye%20Medresesi%27ne%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -632,7 +662,6 @@
           <div class="gezi-ic">
             <h3>Buruciye Medresesi</h3>
             <p>1271&#x27;de Muzaffer Burucirdi tarafından yaptırıldı. İnce taş oymalı taç kapısı ve avlusuyla bilinir; banisinin türbesi de medresenin içindedir.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20Buruciye%20Medresesi%27ne%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -640,7 +669,6 @@
           <div class="gezi-ic">
             <h3>Atatürk Kongre ve Etnografya Müzesi</h3>
             <p>4-11 Eylül 1919&#x27;da Sivas Kongresi&#x27;nin toplandığı tarihi bina. Kongre salonu ve Atatürk&#x27;ün kaldığı oda korunuyor; Sivas&#x27;a özgü halı, kilim ve el sanatları da sergileniyor.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20Kongre%20M%C3%BCzesi%27ne%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -648,7 +676,6 @@
           <div class="gezi-ic">
             <h3>Balıklı Kaplıca</h3>
             <p>Sıcak suyunda yaşayan “doktor balıklar” ile dünyaca tanınır. Özellikle sedef hastalığı (psoriasis) için ziyaret edilen kaplıcada konaklama tesisleri de bulunur.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20Bal%C4%B1kl%C4%B1%20Kapl%C4%B1ca%27ya%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="gezi-kart">
@@ -656,7 +683,6 @@
           <div class="gezi-ic">
             <h3>Gökpınar Gölü</h3>
             <p>Turkuaz rengi ve dibini gösteren berrak suyuyla Sivas&#x27;ın en çok fotoğraflanan doğal güzelliklerinden. Kaynak sularıyla beslenen göl, kışın karla çevrilince bambaşka görünür.</p>
-            <a class="gezi-git" href="https://wa.me/905532450454?text=Merhaba%2C%20G%C3%B6kp%C4%B1nar%20G%C3%B6l%C3%BC%27ne%20gitmek%20i%C3%A7in%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow">Buraya taksi çağır <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
