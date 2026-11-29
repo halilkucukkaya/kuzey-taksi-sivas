@@ -559,6 +559,9 @@
   @media(prefers-reduced-motion:reduce){.durum i{animation:none}}
   .hero h1 em span{background:linear-gradient(180deg,transparent 64%,rgba(255,196,0,.3) 64%,rgba(255,196,0,.3) 90%,transparent 90%);
     -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em;border-radius:4px}
+  /* Yazı tipi yüklenince sağdaki fotoğraf kaymasın: dikey ortalama yerine sabit üst hizalama */
+  .foto-kart{align-self:start;margin-top:34px}
+  @media(max-width:960px){.foto-kart{margin-top:0}}
 </style>
 </head>
 <body>
