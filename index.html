@@ -208,11 +208,6 @@
 
   /* Nasıl çalışır */
   .gri{background:var(--zemin)}
-  .adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:a}
-  .adim{position:relative;padding:28px;background:#fff;border-radius:var(--r);border:1px solid var(--cizgi)}
-  .adim::before{counter-increment:a;content:"0" counter(a);font-size:2.4rem;font-weight:800;color:var(--sari);letter-spacing:-.04em;line-height:1;display:block;margin-bottom:14px}
-  .adim h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
-  .adim p{color:var(--soluk);font-size:.95rem}
 
   /* Şehirlerarası */
   .ilce-izgara{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
@@ -285,14 +280,14 @@
   @media(max-width:960px){
     nav{display:none}
     .hero-izgara,.ilce-izgara,.sss-izgara,.konum{grid-template-columns:1fr}
-    .izgara-3,.yorumlar,.adimlar{grid-template-columns:1fr 1fr}
+    .izgara-3,.yorumlar{grid-template-columns:1fr 1fr}
     .bugun-izgara{grid-template-columns:1fr}
     .galeri{grid-auto-rows:200px}
     .hero{padding:64px 0 80px}
   }
   @media(max-width:640px){
     section{padding:64px 0}
-    .izgara-3,.yorumlar,.adimlar{grid-template-columns:1fr}
+    .izgara-3,.yorumlar{grid-template-columns:1fr}
     .ust-tel{display:none}
     .sabit{display:flex}
     .konum-bilgi{padding:28px}
@@ -378,7 +373,7 @@
   .gri{background:var(--zemin)}
   .etiket{color:var(--sari)}
   .alt{color:var(--soluk)}
-  .kart,.adim,.yorum,.google-kart,.gezi-kart,.konum{background:var(--kart);border-color:var(--cizgi);box-shadow:var(--golge)}
+  .kart,.yorum,.google-kart,.gezi-kart,.konum{background:var(--kart);border-color:var(--cizgi);box-shadow:var(--golge)}
   .kart:hover{border-color:#3a4c6e}
   .gezi-kart:hover{box-shadow:0 2px 4px rgba(0,0,0,.3),0 22px 44px rgba(0,0,0,.45)}
   .kart-ikon{background:rgba(255,196,0,.13);color:var(--sari)}
@@ -511,7 +506,7 @@
   /* ===== Üst bölüm: dönen silik Sivas fotoğrafları (yalnız CSS) ===== */
   .hero{isolation:isolate}
   .hero-slayt{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-  .hero-slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.75);animation:slayt 36s linear infinite;will-change:opacity,transform}
+  .hero-slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.95);animation:slayt 36s linear infinite;will-change:opacity,transform}
   .hero-slayt img:nth-child(1){animation-delay:0s}
   .hero-slayt img:nth-child(2){animation-delay:6s}
   .hero-slayt img:nth-child(3){animation-delay:12s}
@@ -528,15 +523,17 @@
   .hero-slayt::after{content:"";position:absolute;inset:0;
     background:
       radial-gradient(900px 480px at 85% 10%,rgba(255,196,0,.14),transparent 60%),
-      linear-gradient(90deg,rgba(11,20,36,.90) 0%,rgba(11,20,36,.76) 45%,rgba(11,20,36,.58) 100%),
-      linear-gradient(180deg,rgba(11,20,36,.35),rgba(11,20,36,.85))}
+      linear-gradient(90deg,rgba(11,20,36,.84) 0%,rgba(11,20,36,.62) 45%,rgba(11,20,36,.34) 100%),
+      linear-gradient(180deg,rgba(11,20,36,.15),rgba(11,20,36,.70))}
   @media(max-width:960px){
-    .hero-slayt::after{background:linear-gradient(180deg,rgba(11,20,36,.74),rgba(11,20,36,.88))}
+    .hero-slayt::after{background:linear-gradient(180deg,rgba(11,20,36,.62),rgba(11,20,36,.82))}
   }
   @media(prefers-reduced-motion:reduce){
     .hero-slayt img{animation:none}
     .hero-slayt img:first-child{opacity:1}
   }
+  .hero h1,.hero p.giris{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+  .hero h1 em{text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
 </style>
 </head>
 <body>
@@ -621,7 +618,42 @@
     </div>
   </section>
 
-  <section id="gezi">
+  <section class="bugun" id="bugun">
+    <div class="kap ic">
+      <span class="etiket">Sivas'ta bugün</span>
+      <h2>Hava durumu ve Sivas haberleri</h2>
+      <p class="alt">Yola çıkmadan önce Sivas merkezde havaya ve şehirden son haberlere göz atın.</p>
+      <div class="bugun-izgara">
+        <div class="panel" id="hava">
+          <h3>Sivas Merkez hava durumu <small id="hava-saat"></small></h3>
+          <div class="hava-simdi">
+            <div class="hava-ikon" id="hava-ikon">⛅</div>
+            <div>
+              <div class="hava-derece" id="hava-derece">--°</div>
+              <div class="hava-durum" id="hava-durum">Yükleniyor…</div>
+            </div>
+          </div>
+          <div class="hava-detay">
+            <span>Hissedilen <b id="hava-his">--°</b></span>
+            <span>Nem <b id="hava-nem">--%</b></span>
+            <span>Rüzgâr <b id="hava-ruzgar">-- km/s</b></span>
+          </div>
+          <div class="hava-baslik">Saatlik tahmin</div>
+          <div class="hava-saatlik" id="hava-saatlik"></div>
+          <div class="hava-gunler" id="hava-gunler"></div>
+          <div class="hava-uyari" id="hava-uyari">Hava kötü, ıslanmayın, üşümeyin. <a href="tel:+905532450454">Kapınıza taksi çağırın →</a></div>
+        </div>
+        <div class="panel">
+          <h3>Sivas'tan haberler <small>Güncel</small></h3>
+          <ul class="haberler" id="haberler"><li class="yukleniyor">Haberler yükleniyor…</li></ul>
+          <a class="panel-alt" id="haber-tumu" href="https://sivashaber.com.tr" target="_blank" rel="noopener">Tüm Sivas haberleri →</a>
+        </div>
+      </div>
+    </div>
+    <div class="dama"></div>
+  </section>
+
+  <section class="gri" id="gezi">
     <div class="kap">
       <div class="bas">
         <span class="etiket">Sivas'ı keşfedin</span>
@@ -690,41 +722,6 @@
     </div>
   </section>
 
-  <section class="bugun" id="bugun">
-    <div class="kap ic">
-      <span class="etiket">Sivas'ta bugün</span>
-      <h2>Hava durumu ve Sivas haberleri</h2>
-      <p class="alt">Yola çıkmadan önce Sivas merkezde havaya ve şehirden son haberlere göz atın.</p>
-      <div class="bugun-izgara">
-        <div class="panel" id="hava">
-          <h3>Sivas Merkez hava durumu <small id="hava-saat"></small></h3>
-          <div class="hava-simdi">
-            <div class="hava-ikon" id="hava-ikon">⛅</div>
-            <div>
-              <div class="hava-derece" id="hava-derece">--°</div>
-              <div class="hava-durum" id="hava-durum">Yükleniyor…</div>
-            </div>
-          </div>
-          <div class="hava-detay">
-            <span>Hissedilen <b id="hava-his">--°</b></span>
-            <span>Nem <b id="hava-nem">--%</b></span>
-            <span>Rüzgâr <b id="hava-ruzgar">-- km/s</b></span>
-          </div>
-          <div class="hava-baslik">Saatlik tahmin</div>
-          <div class="hava-saatlik" id="hava-saatlik"></div>
-          <div class="hava-gunler" id="hava-gunler"></div>
-          <div class="hava-uyari" id="hava-uyari">Hava kötü, ıslanmayın, üşümeyin. <a href="tel:+905532450454">Kapınıza taksi çağırın →</a></div>
-        </div>
-        <div class="panel">
-          <h3>Sivas'tan haberler <small>Güncel</small></h3>
-          <ul class="haberler" id="haberler"><li class="yukleniyor">Haberler yükleniyor…</li></ul>
-          <a class="panel-alt" id="haber-tumu" href="https://sivashaber.com.tr" target="_blank" rel="noopener">Tüm Sivas haberleri →</a>
-        </div>
-      </div>
-    </div>
-    <div class="dama"></div>
-  </section>
-
   <section id="hizmetler">
     <div class="kap">
       <div class="bas">
@@ -773,21 +770,7 @@
     </div>
   </section>
 
-  <section class="gri">
-    <div class="kap">
-      <div class="bas">
-        <span class="etiket">Nasıl çalışır?</span>
-        <h2>Üç adımda yoldasınız</h2>
-      </div>
-      <div class="adimlar">
-        <div class="adim"><h3>Arayın veya yazın</h3><p>0553 245 04 54'ü arayın ya da WhatsApp'tan mesaj atın.</p></div>
-        <div class="adim"><h3>Konumunuzu iletin</h3><p>WhatsApp'tan canlı konum gönderin ya da adresinizi söyleyin.</p></div>
-        <div class="adim"><h3>Aracınız gelsin</h3><p>En kısa sürede yanınızdayız. Rahatça yerinize ulaşın.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sehirlerarasi">
+  <section class="gri" id="sehirlerarasi">
     <div class="kap ilce-izgara">
       <div>
         <span class="etiket">Şehirlerarası</span>
@@ -803,7 +786,7 @@
     </div>
   </section>
 
-  <section class="gri" id="yorumlar">
+  <section id="yorumlar">
     <div class="kap">
       <div class="yorum-ust">
         <div>
@@ -851,7 +834,7 @@
     </div>
   </section>
 
-  <section id="galeri">
+  <section class="gri" id="galeri">
     <div class="kap">
       <div class="bas">
         <span class="etiket">Galeri</span>
@@ -865,7 +848,7 @@
     </div>
   </section>
 
-  <section class="gri" id="sss">
+  <section id="sss">
     <div class="kap sss-izgara">
       <div>
         <span class="etiket">SSS</span>
@@ -882,7 +865,7 @@
     </div>
   </section>
 
-  <section id="iletisim">
+  <section class="gri" id="iletisim">
     <div class="kap">
       <div class="konum">
         <div class="konum-bilgi">
@@ -901,7 +884,7 @@
   </section>
 
   <div class="dama"></div>
-  <section class="gri" id="mahalleler">
+  <section id="mahalleler">
     <div class="kap">
       <div class="bas">
         <span class="etiket">Hizmet bölgemiz</span>
