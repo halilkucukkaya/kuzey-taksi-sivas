@@ -1,0 +1,3 @@
+# İç notlar herkese açık siteye yüklenmez
+*.md
+.DS_Store
