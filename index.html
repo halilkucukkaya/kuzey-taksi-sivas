@@ -534,6 +534,30 @@
   }
   .hero h1,.hero p.giris{text-shadow:0 2px 18px rgba(0,0,0,.55)}
   .hero h1 em{text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+
+  /* ===== Üst bölüm başlığı ve canlı "açık" rozeti ===== */
+  .durum{gap:10px;background:linear-gradient(180deg,#22c55e,#15a34a);color:#fff;border:1px solid rgba(255,255,255,.22);
+    padding:9px 18px 9px 14px;font-size:.95rem;font-weight:600;margin-bottom:26px;
+    box-shadow:0 0 0 1px rgba(34,197,94,.35),0 10px 30px rgba(34,197,94,.35);text-shadow:none}
+  .durum b{font-weight:800;letter-spacing:.06em}
+  .durum i{width:12px;height:12px;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:canli 1.8s infinite}
+  .durum-saat,.durum-ek{opacity:.95}
+  .durum-saat::before,.durum-ek::before{content:"·";margin-right:10px;opacity:.7}
+  @keyframes canli{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+  .hero h1{display:flex;flex-direction:column;gap:6px;line-height:1}
+  .hero h1 .h1-soru{font-size:clamp(1.55rem,2.9vw,2.3rem);font-weight:700;color:#fff;letter-spacing:-.02em}
+  .hero h1 em{position:relative;align-self:flex-start;font-size:clamp(2.5rem,5.6vw,4.4rem);letter-spacing:-.04em;line-height:1.05;
+    background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sari);
+    text-shadow:0 2px 24px rgba(0,0,0,.45);filter:none;z-index:0}
+  .hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.26em;border-radius:6px;
+    background:rgba(255,196,0,.28);z-index:-1;transform:skewX(-12deg)}
+  .hero p.giris{margin:24px 0 30px}
+  @media(max-width:640px){
+    .durum{font-size:.85rem;padding:8px 14px 8px 12px;gap:8px}
+    .durum-ek{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.durum i{animation:none}}
 </style>
 </head>
 <body>
@@ -591,8 +615,8 @@
     </div>
     <div class="kap hero-izgara">
       <div>
-        <span class="durum"><i></i>Şu an hizmette · 7 gün 24 saat</span>
-        <h1>Sivas'ta taksi mi lazım?<br><em>Tek dokunuşla arayın.</em></h1>
+        <span class="durum" role="status"><i aria-hidden="true"></i><b>ŞU AN AÇIK</b><span class="durum-saat" id="durum-saat" hidden></span><span class="durum-ek">7/24 hizmetteyiz</span></span>
+        <h1><span class="h1-soru">Sivas'ta taksi mi lazım?</span> <em>Tek dokunuşla arayın.</em></h1>
         <p class="giris">Otogar, havalimanı, YHT garı, hastane ya da kapınız. Kuzey Taksi Sivas ile şehir içi, havalimanı ve şehirlerarası yolculuklarınız güvenli ve taksimetreli.</p>
         <a class="ara-dev" href="tel:+905532450454">
           <span class="ara-ikon"><svg width="28" height="28"><use href="#i-tel"/></svg></span>

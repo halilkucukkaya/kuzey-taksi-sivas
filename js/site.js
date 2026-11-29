@@ -139,3 +139,12 @@
     liste.replaceChildren(el("li", "yukleniyor", "Haberler şu an yüklenemedi. Aşağıdaki bağlantıdan güncel Sivas haberlerine ulaşabilirsiniz."));
   });
 })();
+
+/* Üst bölümdeki canlı "Şu an açık" rozeti: Türkiye saatini gösterir */
+(function(){
+  var el = document.getElementById("durum-saat");
+  if (!el) return;
+  var f = new Intl.DateTimeFormat("tr-TR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul"});
+  function guncelle(){ el.textContent = "Saat " + f.format(new Date()); el.hidden = false; }
+  guncelle(); setInterval(guncelle, 30000);
+})();
