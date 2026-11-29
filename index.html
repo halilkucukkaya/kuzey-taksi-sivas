@@ -506,27 +506,23 @@
   /* ===== Üst bölüm: dönen silik Sivas fotoğrafları (yalnız CSS) ===== */
   .hero{isolation:isolate}
   .hero-slayt{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-  .hero-slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.95);animation:slayt 36s linear infinite;will-change:opacity,transform}
-  .hero-slayt img:nth-child(1){animation-delay:0s}
-  .hero-slayt img:nth-child(2){animation-delay:6s}
-  .hero-slayt img:nth-child(3){animation-delay:12s}
-  .hero-slayt img:nth-child(4){animation-delay:18s}
-  .hero-slayt img:nth-child(5){animation-delay:24s}
-  .hero-slayt img:nth-child(6){animation-delay:30s}
+  .hero-slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slayt 21s linear infinite;will-change:opacity,transform}
+  .hero-slayt img:nth-child(2){animation-delay:7s}
+  .hero-slayt img:nth-child(3){animation-delay:14s}
   @keyframes slayt{
-    0%{opacity:0;transform:scale(1.1)}
-    3%{opacity:1}
-    16.67%{opacity:1}
-    19.67%{opacity:0;transform:scale(1)}
+    0%{opacity:0;transform:scale(1.06)}
+    5%{opacity:1}
+    33.33%{opacity:1}
+    38.33%{opacity:0;transform:scale(1)}
     100%{opacity:0;transform:scale(1)}
   }
   .hero-slayt::after{content:"";position:absolute;inset:0;
     background:
       radial-gradient(900px 480px at 85% 10%,rgba(255,196,0,.14),transparent 60%),
-      linear-gradient(90deg,rgba(11,20,36,.84) 0%,rgba(11,20,36,.62) 45%,rgba(11,20,36,.34) 100%),
-      linear-gradient(180deg,rgba(11,20,36,.15),rgba(11,20,36,.70))}
+      linear-gradient(90deg,rgba(11,20,36,.80) 0%,rgba(11,20,36,.52) 45%,rgba(11,20,36,.20) 100%),
+      linear-gradient(180deg,rgba(11,20,36,.10),rgba(11,20,36,.62))}
   @media(max-width:960px){
-    .hero-slayt::after{background:linear-gradient(180deg,rgba(11,20,36,.62),rgba(11,20,36,.82))}
+    .hero-slayt::after{background:linear-gradient(180deg,rgba(11,20,36,.55),rgba(11,20,36,.80))}
   }
   @media(prefers-reduced-motion:reduce){
     .hero-slayt img{animation:none}
@@ -606,12 +602,9 @@
 <main>
   <section class="hero">
     <div class="hero-slayt" aria-hidden="true">
-      <img src="img/gezi/divrigi-600.webp" alt="" decoding="async" fetchpriority="low">
-      <img src="img/gezi/gok-medrese-600.webp" alt="" decoding="async" fetchpriority="low">
-      <img src="img/gezi/cifte-minareli-600.webp" alt="" decoding="async" fetchpriority="low">
-      <img src="img/gezi/gokpinar-600.webp" alt="" decoding="async" fetchpriority="low">
-      <img src="img/gezi/sifaiye-600.webp" alt="" decoding="async" fetchpriority="low">
-      <img src="img/gezi/kongre-600.webp" alt="" decoding="async" fetchpriority="low">
+      <img src="img/slayt/cifte-minareli.webp" alt="" decoding="async" width="1600" height="1200">
+      <img src="img/slayt/cumhuriyet-meydani.webp" alt="" decoding="async" fetchpriority="low" width="1600" height="1063">
+      <img src="img/slayt/sivas-gece.webp" alt="" decoding="async" fetchpriority="low" width="1600" height="1200">
     </div>
     <div class="kap hero-izgara">
       <div>
@@ -742,7 +735,7 @@
           </div>
         </article>
       </div>
-      <p class="kaynak">Fotoğraflar Wikimedia Commons'tan alınmış ve yeniden boyutlandırılmıştır. Divriği Ulu Camii ve Darüşşifası: <a href="https://commons.wikimedia.org/wiki/File:Divri%C4%9Fi_Great_Mosque_and_Hospital.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Gök Medrese: <a href="https://commons.wikimedia.org/wiki/File:Sivas_G%C3%B6k_Medrese_Front_1710.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Çifte Minareli Medrese: <a href="https://commons.wikimedia.org/wiki/File:Sivas_%C3%87ifte_Minareli_Medrese.jpg" target="_blank" rel="noopener">Maurice Flesier</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Şifaiye Medresesi: <a href="https://commons.wikimedia.org/wiki/File:%C5%9Eifaiye_Madrasa.jpg" target="_blank" rel="noopener">Maurice Flesier</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Buruciye Medresesi: <a href="https://commons.wikimedia.org/wiki/File:Buruciye_Medresesi_-_Sivas_(3357673178).jpg" target="_blank" rel="noopener">Turc Olive</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a> · Atatürk Kongre ve Etnografya Müzesi: <a href="https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Congress_and_Ethnographic_Museum_in_Sivas_8196.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Balıklı Kaplıca: <a href="https://commons.wikimedia.org/wiki/File:Balikli_Kaplica,_Kangal_-_panoramio.jpg" target="_blank" rel="noopener">Alen Ištoković</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> · Gökpınar Gölü: <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6kp%C4%B1nar_G%C3%B6l%C3%BC_Yak%C4%B1n.jpg" target="_blank" rel="noopener">Mitat Alagöz</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+      <p class="kaynak">Fotoğraflar Wikimedia Commons'tan alınmış ve yeniden boyutlandırılmıştır. Üst bölüm, Cumhuriyet Meydanı: <a href="https://commons.wikimedia.org/wiki/File:Sivas_Cumhuriyet_Meydan%C4%B1_in_2011_8145.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Divriği Ulu Camii ve Darüşşifası: <a href="https://commons.wikimedia.org/wiki/File:Divri%C4%9Fi_Great_Mosque_and_Hospital.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Gök Medrese: <a href="https://commons.wikimedia.org/wiki/File:Sivas_G%C3%B6k_Medrese_Front_1710.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Çifte Minareli Medrese: <a href="https://commons.wikimedia.org/wiki/File:Sivas_%C3%87ifte_Minareli_Medrese.jpg" target="_blank" rel="noopener">Maurice Flesier</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Şifaiye Medresesi: <a href="https://commons.wikimedia.org/wiki/File:%C5%9Eifaiye_Madrasa.jpg" target="_blank" rel="noopener">Maurice Flesier</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Buruciye Medresesi: <a href="https://commons.wikimedia.org/wiki/File:Buruciye_Medresesi_-_Sivas_(3357673178).jpg" target="_blank" rel="noopener">Turc Olive</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a> · Atatürk Kongre ve Etnografya Müzesi: <a href="https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Congress_and_Ethnographic_Museum_in_Sivas_8196.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Balıklı Kaplıca: <a href="https://commons.wikimedia.org/wiki/File:Balikli_Kaplica,_Kangal_-_panoramio.jpg" target="_blank" rel="noopener">Alen Ištoković</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> · Gökpınar Gölü: <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6kp%C4%B1nar_G%C3%B6l%C3%BC_Yak%C4%B1n.jpg" target="_blank" rel="noopener">Mitat Alagöz</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
     </div>
   </section>
 
