@@ -9,6 +9,8 @@
 <script src="/js/olcum.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T58DWFC2"></script>
 <link rel="preload" href="/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-ext-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/slayt/cifte-minareli-800.webp" imagesrcset="img/slayt/cifte-minareli-800.webp 800w, img/slayt/cifte-minareli.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sivas Taksi 7/24 – Kuzey Taksi | Taksi Çağır · 0553 245 04 54</title>
 <meta name="description" content="Sivas'ta en yakın taksi bir telefon uzağınızda. Kuzey Taksi Sivas merkezin tüm mahallelerine 7/24 hizmet verir: otogar, havalimanı, YHT garı ve şehirlerarası. Hemen arayın: 0553 245 04 54">
@@ -102,7 +104,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--yazi);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+  body{font-family:Inter,"Inter Yedek",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--yazi);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   svg{flex-shrink:0}
   .kap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -410,6 +412,8 @@
   .sik-kart a{color:#fff;font-weight:700;text-decoration:underline}
   @media(max-width:960px){.sik-izgara{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.sik-izgara{grid-template-columns:1fr}}
+  @font-face{font-family:"Inter Yedek";src:local("Arial"),local("Helvetica Neue"),local("Helvetica");
+    size-adjust:107.1%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
 /* Inter (SIL Open Font License 1.1) – yerelde sunuluyor */
 @font-face {
   font-family: 'Inter';
@@ -507,8 +511,9 @@
   .hero{isolation:isolate}
   .hero-slayt{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
   .hero-slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slayt 21s linear infinite;will-change:opacity,transform}
-  .hero-slayt img:nth-child(2){animation-delay:7s}
-  .hero-slayt img:nth-child(3){animation-delay:14s}
+  .hero-slayt img:nth-child(1){animation-delay:-1.05s}
+  .hero-slayt img:nth-child(2){animation-delay:5.95s}
+  .hero-slayt img:nth-child(3){animation-delay:12.95s}
   @keyframes slayt{
     0%{opacity:0;transform:scale(1.06)}
     5%{opacity:1}
@@ -602,9 +607,9 @@
 <main>
   <section class="hero">
     <div class="hero-slayt" aria-hidden="true">
-      <img src="img/slayt/cifte-minareli.webp" alt="" decoding="async" width="1600" height="1200">
-      <img src="img/slayt/cumhuriyet-meydani.webp" alt="" decoding="async" fetchpriority="low" width="1600" height="1063">
-      <img src="img/slayt/sivas-gece.webp" alt="" decoding="async" fetchpriority="low" width="1600" height="1200">
+      <img src="img/slayt/cifte-minareli-800.webp" srcset="img/slayt/cifte-minareli-800.webp 800w, img/slayt/cifte-minareli.webp 1600w" sizes="100vw" alt="" decoding="async" fetchpriority="high" width="1600" height="1200">
+      <img src="img/slayt/cumhuriyet-meydani-800.webp" srcset="img/slayt/cumhuriyet-meydani-800.webp 800w, img/slayt/cumhuriyet-meydani.webp 1600w" sizes="100vw" alt="" decoding="async" fetchpriority="low" loading="lazy" width="1600" height="1063">
+      <img src="img/slayt/sivas-gece-800.webp" srcset="img/slayt/sivas-gece-800.webp 800w, img/slayt/sivas-gece.webp 1600w" sizes="100vw" alt="" decoding="async" fetchpriority="low" loading="lazy" width="1600" height="1200">
     </div>
     <div class="kap hero-izgara">
       <div>
@@ -679,56 +684,56 @@
       </div>
       <div class="gezi-izgara">
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/divrigi-600.webp" decoding="async" alt="Divriği Ulu Camii ve Darüşşifası, Divriği – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Divriği</span></div>
+          <div class="gezi-foto"><img src="img/gezi/divrigi-600.webp" srcset="img/gezi/divrigi-400.webp 400w, img/gezi/divrigi-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Divriği Ulu Camii ve Darüşşifası, Divriği – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Divriği</span></div>
           <div class="gezi-ic">
             <h3>Divriği Ulu Camii ve Darüşşifası</h3>
             <p>1228&#x27;de Mengücekli Ahmed Şah ve eşi Turan Melek Sultan tarafından yaptırıldı. Dantel gibi işlenmiş taş kapılarıyla 1985&#x27;te Türkiye&#x27;den UNESCO Dünya Mirası Listesi&#x27;ne giren ilk eserlerdendir.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/gok-medrese-600.webp" decoding="async" alt="Gök Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/gok-medrese-600.webp" srcset="img/gezi/gok-medrese-400.webp 400w, img/gezi/gok-medrese-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Gök Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Gök Medrese</h3>
             <p>1271&#x27;de Selçuklu veziri Sahip Ata Fahreddin Ali yaptırdı. Adını minarelerini süsleyen mavi (gök) çinilerden alır; taç kapısı Selçuklu taş işçiliğinin en güzel örneklerindendir.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/cifte-minareli-600.webp" decoding="async" alt="Çifte Minareli Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/cifte-minareli-600.webp" srcset="img/gezi/cifte-minareli-400.webp 400w, img/gezi/cifte-minareli-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Çifte Minareli Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Çifte Minareli Medrese</h3>
             <p>1271&#x27;de İlhanlı veziri Şemseddin Cüveyni tarafından yaptırıldı. Bugün görkemli cephesi ve iki zarif minaresi ayakta; Sivas&#x27;ın simgesi olarak şehir meydanında hemen göze çarpar.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/sifaiye-600.webp" decoding="async" alt="Şifaiye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/sifaiye-600.webp" srcset="img/gezi/sifaiye-400.webp 400w, img/gezi/sifaiye-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Şifaiye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Şifaiye Medresesi</h3>
             <p>1217-18&#x27;de Selçuklu Sultanı I. İzzeddin Keykavus&#x27;un darüşşifa (hastane) olarak yaptırdığı yapı; sultanın türbesi de buradadır. Avlusundaki çay bahçesi şehrin sevilen mola noktalarındandır.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/buruciye-600.webp" decoding="async" alt="Buruciye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/buruciye-600.webp" srcset="img/gezi/buruciye-400.webp 400w, img/gezi/buruciye-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Buruciye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Buruciye Medresesi</h3>
             <p>1271&#x27;de Muzaffer Burucirdi tarafından yaptırıldı. İnce taş oymalı taç kapısı ve avlusuyla bilinir; banisinin türbesi de medresenin içindedir.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/kongre-600.webp" decoding="async" alt="Atatürk Kongre ve Etnografya Müzesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/kongre-600.webp" srcset="img/gezi/kongre-400.webp 400w, img/gezi/kongre-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Atatürk Kongre ve Etnografya Müzesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Atatürk Kongre ve Etnografya Müzesi</h3>
             <p>4-11 Eylül 1919&#x27;da Sivas Kongresi&#x27;nin toplandığı tarihi bina. Kongre salonu ve Atatürk&#x27;ün kaldığı oda korunuyor; Sivas&#x27;a özgü halı, kilim ve el sanatları da sergileniyor.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/balikli-600.webp" decoding="async" alt="Balıklı Kaplıca, Kangal – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Kangal</span></div>
+          <div class="gezi-foto"><img src="img/gezi/balikli-600.webp" srcset="img/gezi/balikli-400.webp 400w, img/gezi/balikli-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Balıklı Kaplıca, Kangal – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Kangal</span></div>
           <div class="gezi-ic">
             <h3>Balıklı Kaplıca</h3>
             <p>Sıcak suyunda yaşayan “doktor balıklar” ile dünyaca tanınır. Özellikle sedef hastalığı (psoriasis) için ziyaret edilen kaplıcada konaklama tesisleri de bulunur.</p>
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/gokpinar-600.webp" decoding="async" alt="Gökpınar Gölü, Gürün – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Gürün</span></div>
+          <div class="gezi-foto"><img src="img/gezi/gokpinar-600.webp" srcset="img/gezi/gokpinar-400.webp 400w, img/gezi/gokpinar-600.webp 600w" sizes="(max-width:640px) 92vw, (max-width:960px) 46vw, 270px" decoding="async" alt="Gökpınar Gölü, Gürün – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Gürün</span></div>
           <div class="gezi-ic">
             <h3>Gökpınar Gölü</h3>
             <p>Turkuaz rengi ve dibini gösteren berrak suyuyla Sivas&#x27;ın en çok fotoğraflanan doğal güzelliklerinden. Kaynak sularıyla beslenen göl, kışın karla çevrilince bambaşka görünür.</p>
