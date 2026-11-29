@@ -2,14 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://buyuksivas.com https://www.buyuksivas.com https://sivasaktuel.com https://www.sivasaktuel.com https://sivashaber.com.tr https://www.sivashaber.com.tr https://api.rss2json.com https://*.google.com https://*.google.com.tr https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.googlesyndication.com; frame-src https://www.google.com https://maps.google.com https://*.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
 <!-- Google etiketi (Google Ads – Kuzey Taksi) -->
+<script src="/js/olcum.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T58DWFC2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sivas Taksi 7/24 – Kuzey Taksi | Taksi Çağır · 0553 245 04 54</title>
 <meta name="description" content="Sivas'ta en yakın taksi bir telefon uzağınızda. Kuzey Taksi Sivas merkezin tüm mahallelerine 7/24 hizmet verir: otogar, havalimanı, YHT garı ve şehirlerarası. Hemen arayın: 0553 245 04 54">
 <link rel="canonical" href="https://www.kuzeytaksisivas.com/">
@@ -30,9 +30,6 @@
 
 <meta name="theme-color" content="#0b1424">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -422,6 +419,98 @@
   .sik-kart a{color:#fff;font-weight:700;text-decoration:underline}
   @media(max-width:960px){.sik-izgara{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.sik-izgara{grid-template-columns:1fr}}
+/* Inter (SIL Open Font License 1.1) – yerelde sunuluyor */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/inter-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/inter-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/inter-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/inter-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/inter-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/inter-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/inter-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/inter-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/inter-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/inter-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+  /* ===== Uyumluluk ve erişilebilirlik düzeltmeleri ===== */
+  header{-webkit-backdrop-filter:saturate(160%) blur(12px)}
+  .gezi-yer{-webkit-backdrop-filter:blur(6px)}
+  .btn-yesil{background:#0f8a3c}
+  .wa-link span{background:#0f8a3c}
+  .sabit{bottom:calc(12px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  a,button{-webkit-tap-highlight-color:rgba(255,196,0,.25)}
+  .galeri img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -474,7 +563,7 @@
         <span class="durum"><i></i>Şu an hizmette · 7 gün 24 saat</span>
         <h1>Sivas'ta taksi mi lazım?<br><em>Tek dokunuşla arayın.</em></h1>
         <p class="giris">Otogar, havalimanı, YHT garı, hastane ya da kapınız. Kuzey Taksi Sivas ile şehir içi, havalimanı ve şehirlerarası yolculuklarınız güvenli ve taksimetreli.</p>
-        <a class="ara-dev" href="tel:+905532450454" aria-label="Kuzey Taksi'yi hemen ara: 0553 245 04 54">
+        <a class="ara-dev" href="tel:+905532450454">
           <span class="ara-ikon"><svg width="28" height="28"><use href="#i-tel"/></svg></span>
           <span><small>Hemen ara · 7/24</small><b>0553 245 04 54</b></span>
           <span class="ara-ok" aria-hidden="true">→</span>
@@ -491,7 +580,7 @@
       </div>
 
       <div class="foto-kart">
-        <img src="img/galeri-1.jpg" alt="Kuzey Taksi Sivas aracı, Sivas Garı önünde" width="1200" height="1600" fetchpriority="high">
+        <img src="img/galeri-1-800.webp" alt="Kuzey Taksi Sivas aracı, Sivas Garı önünde" width="800" height="1067" fetchpriority="high" decoding="async">
         <div class="h-rozet rozet-ust"><span class="r-ik"><svg width="20" height="20"><use href="#i-saat"/></svg></span><span><b>7/24 açık</b><small>Gece gündüz hizmet</small></span></div>
         <div class="h-rozet rozet-alt"><span class="r-ik"><svg width="20" height="20"><use href="#i-kalkan"/></svg></span><span><b>Otogar · Havalimanı · YHT</b><small>Tüm transferler</small></span></div>
       </div>
@@ -507,7 +596,7 @@
       </div>
       <div class="gezi-izgara">
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/divrigi.jpg" alt="Divriği Ulu Camii ve Darüşşifası, Divriği – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Divriği</span></div>
+          <div class="gezi-foto"><img src="img/gezi/divrigi-600.webp" decoding="async" alt="Divriği Ulu Camii ve Darüşşifası, Divriği – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Divriği</span></div>
           <div class="gezi-ic">
             <h3>Divriği Ulu Camii ve Darüşşifası</h3>
             <p>1228&#x27;de Mengücekli Ahmed Şah ve eşi Turan Melek Sultan tarafından yaptırıldı. Dantel gibi işlenmiş taş kapılarıyla 1985&#x27;te Türkiye&#x27;den UNESCO Dünya Mirası Listesi&#x27;ne giren ilk eserlerdendir.</p>
@@ -515,7 +604,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/gok-medrese.jpg" alt="Gök Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/gok-medrese-600.webp" decoding="async" alt="Gök Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Gök Medrese</h3>
             <p>1271&#x27;de Selçuklu veziri Sahip Ata Fahreddin Ali yaptırdı. Adını minarelerini süsleyen mavi (gök) çinilerden alır; taç kapısı Selçuklu taş işçiliğinin en güzel örneklerindendir.</p>
@@ -523,7 +612,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/cifte-minareli.jpg" alt="Çifte Minareli Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/cifte-minareli-600.webp" decoding="async" alt="Çifte Minareli Medrese, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Çifte Minareli Medrese</h3>
             <p>1271&#x27;de İlhanlı veziri Şemseddin Cüveyni tarafından yaptırıldı. Bugün görkemli cephesi ve iki zarif minaresi ayakta; Sivas&#x27;ın simgesi olarak şehir meydanında hemen göze çarpar.</p>
@@ -531,7 +620,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/sifaiye.jpg" alt="Şifaiye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/sifaiye-600.webp" decoding="async" alt="Şifaiye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Şifaiye Medresesi</h3>
             <p>1217-18&#x27;de Selçuklu Sultanı I. İzzeddin Keykavus&#x27;un darüşşifa (hastane) olarak yaptırdığı yapı; sultanın türbesi de buradadır. Avlusundaki çay bahçesi şehrin sevilen mola noktalarındandır.</p>
@@ -539,7 +628,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/buruciye.jpg" alt="Buruciye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/buruciye-600.webp" decoding="async" alt="Buruciye Medresesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Buruciye Medresesi</h3>
             <p>1271&#x27;de Muzaffer Burucirdi tarafından yaptırıldı. İnce taş oymalı taç kapısı ve avlusuyla bilinir; banisinin türbesi de medresenin içindedir.</p>
@@ -547,7 +636,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/kongre.jpg" alt="Atatürk Kongre ve Etnografya Müzesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
+          <div class="gezi-foto"><img src="img/gezi/kongre-600.webp" decoding="async" alt="Atatürk Kongre ve Etnografya Müzesi, Merkez – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Merkez</span></div>
           <div class="gezi-ic">
             <h3>Atatürk Kongre ve Etnografya Müzesi</h3>
             <p>4-11 Eylül 1919&#x27;da Sivas Kongresi&#x27;nin toplandığı tarihi bina. Kongre salonu ve Atatürk&#x27;ün kaldığı oda korunuyor; Sivas&#x27;a özgü halı, kilim ve el sanatları da sergileniyor.</p>
@@ -555,7 +644,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/balikli.jpg" alt="Balıklı Kaplıca, Kangal – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Kangal</span></div>
+          <div class="gezi-foto"><img src="img/gezi/balikli-600.webp" decoding="async" alt="Balıklı Kaplıca, Kangal – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Kangal</span></div>
           <div class="gezi-ic">
             <h3>Balıklı Kaplıca</h3>
             <p>Sıcak suyunda yaşayan “doktor balıklar” ile dünyaca tanınır. Özellikle sedef hastalığı (psoriasis) için ziyaret edilen kaplıcada konaklama tesisleri de bulunur.</p>
@@ -563,7 +652,7 @@
           </div>
         </article>
         <article class="gezi-kart">
-          <div class="gezi-foto"><img src="img/gezi/gokpinar.jpg" alt="Gökpınar Gölü, Gürün – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Gürün</span></div>
+          <div class="gezi-foto"><img src="img/gezi/gokpinar-600.webp" decoding="async" alt="Gökpınar Gölü, Gürün – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Gürün</span></div>
           <div class="gezi-ic">
             <h3>Gökpınar Gölü</h3>
             <p>Turkuaz rengi ve dibini gösteren berrak suyuyla Sivas&#x27;ın en çok fotoğraflanan doğal güzelliklerinden. Kaynak sularıyla beslenen göl, kışın karla çevrilince bambaşka görünür.</p>
@@ -742,9 +831,11 @@
         <span class="etiket">Galeri</span>
         <h2>Aracımız ve yolculuklarımızdan kareler</h2>
       </div>
-      <!-- Fotoğrafları img klasörüne galeri-1.jpg, galeri-2.jpg (12'ye kadar) adıyla koyun.
-           Olmayan fotoğraflar otomatik gizlenir; hiç fotoğraf yoksa bu bölüm görünmez. -->
-      <div class="galeri" id="galeri-izgara"></div>
+      <div class="galeri" id="galeri-izgara">
+        <a href="img/galeri-1.jpg"><img src="img/galeri-1-800.webp" alt="Kuzey Taksi Sivas aracı, Sivas Garı önünde" loading="lazy" decoding="async" width="800" height="1067"></a>
+        <a href="img/galeri-2.jpg"><img src="img/galeri-2-640.webp" alt="Sivas yazısı, şehir merkezi" loading="lazy" decoding="async" width="640" height="480"></a>
+        <a href="img/galeri-3.jpg"><img src="img/galeri-3-640.webp" alt="Kuzey Taksi logosu" loading="lazy" decoding="async" width="640" height="640"></a>
+      </div>
     </div>
   </section>
 
@@ -858,162 +949,14 @@
   </div>
 </footer>
 
-<div class="isik" id="isik" onclick="this.classList.remove('acik')"><img alt="" id="isik-img"></div>
+<div class="isik" id="isik" role="dialog" aria-label="Büyütülmüş fotoğraf"><img alt="" id="isik-img"></div>
 
 <div class="sabit">
   <a class="btn btn-sari" href="tel:+905532450454"><svg width="20" height="20"><use href="#i-tel"/></svg>Ara</a>
   <a class="btn btn-yesil" href="https://wa.me/905532450454?text=Merhaba%2C%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow"><svg width="20" height="20"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
-<script>
-/* Galeri: img/galeri-1 ile galeri-12 arası jpg dosyalarını yükle, olmayanları gizle */
-(function(){
-  var izgara = document.getElementById("galeri-izgara"), bolum = document.getElementById("galeri");
-  bolum.style.display = "none";
-  for (var i = 1; i <= 12; i++) (function(n){
-    var a = document.createElement("a"), img = new Image();
-    a.href = "img/galeri-" + n + ".jpg";
-    img.src = a.getAttribute("href");
-    img.alt = "Kuzey Taksi Sivas fotoğraf " + n;
-    a.appendChild(img); izgara.appendChild(a);
-    a.addEventListener("click", function(e){ e.preventDefault();
-      document.getElementById("isik-img").src = img.src; document.getElementById("isik").classList.add("acik"); });
-    img.onload = function(){ bolum.style.display = ""; };
-    img.onerror = function(){ a.remove(); };
-  })(i);
-})();
-
-/* Yorum kartlarında hâlâ yer tutucu varsa o kartı gösterme */
-document.querySelectorAll(".yorum").forEach(function(k){ if (/YORUM_/.test(k.textContent)) k.remove(); });
-if (!document.querySelector(".yorum")) { var y = document.querySelector(".yorumlar"); if (y) y.remove(); }
-
-/* Sivas Merkez hava durumu – Open-Meteo (ücretsiz, anahtarsız) */
-(function(){
-  var KOD = {
-    0:["☀️","Açık"],1:["🌤️","Az bulutlu"],2:["⛅","Parçalı bulutlu"],3:["☁️","Kapalı"],
-    45:["🌫️","Sisli"],48:["🌫️","Kırağılı sis"],
-    51:["🌦️","Hafif çisenti"],53:["🌦️","Çisenti"],55:["🌧️","Yoğun çisenti"],
-    56:["🌧️","Dondurucu çisenti"],57:["🌧️","Dondurucu çisenti"],
-    61:["🌧️","Hafif yağmur"],63:["🌧️","Yağmurlu"],65:["🌧️","Kuvvetli yağmur"],
-    66:["🌧️","Dondurucu yağmur"],67:["🌧️","Dondurucu yağmur"],
-    71:["🌨️","Hafif kar"],73:["🌨️","Karlı"],75:["❄️","Yoğun kar"],77:["🌨️","Kar taneleri"],
-    80:["🌦️","Sağanak"],81:["🌧️","Sağanak yağmur"],82:["⛈️","Şiddetli sağanak"],
-    85:["🌨️","Kar sağanağı"],86:["❄️","Yoğun kar sağanağı"],
-    95:["⛈️","Gök gürültülü"],96:["⛈️","Dolulu fırtına"],99:["⛈️","Dolulu fırtına"]
-  };
-  var GUN = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
-  var url = "https://api.open-meteo.com/v1/forecast?latitude=39.7477&longitude=37.0179"
-    + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m"
-    + "&hourly=temperature_2m,weather_code,precipitation_probability,is_day"
-    + "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&forecast_days=5";
-  function $(id){return document.getElementById(id)}
-  fetch(url).then(function(r){return r.json()}).then(function(d){
-    var c = d.current, k = KOD[c.weather_code] || ["🌡️",""];
-    $("hava-ikon").textContent = k[0];
-    $("hava-derece").textContent = Math.round(c.temperature_2m) + "°";
-    $("hava-durum").textContent = k[1];
-    $("hava-his").textContent = Math.round(c.apparent_temperature) + "°";
-    $("hava-nem").textContent = c.relative_humidity_2m + "%";
-    $("hava-ruzgar").textContent = Math.round(c.wind_speed_10m) + " km/s";
-    $("hava-saat").textContent = "Güncelleme " + c.time.slice(11,16);
-    var html = "";
-    d.daily.time.forEach(function(t,i){
-      var g = i === 0 ? "Bugün" : GUN[new Date(t + "T12:00:00").getDay()];
-      var kk = KOD[d.daily.weather_code[i]] || ["🌡️",""];
-      html += '<div class="gun">' + g + '<span>' + kk[0] + '</span><b>' + Math.round(d.daily.temperature_2m_max[i]) + '°</b> / ' + Math.round(d.daily.temperature_2m_min[i]) + '°</div>';
-    });
-    $("hava-gunler").innerHTML = html;
-    /* Saatlik: şu anki saatten itibaren 12 saat */
-    var h = d.hourly, bas = c.time.slice(0,13), i0 = Math.max(0, h.time.findIndex(function(t){return t.slice(0,13) === bas}));
-    var sh = "";
-    for (var j = i0; j < Math.min(i0 + 12, h.time.length); j++) {
-      var hk = KOD[h.weather_code[j]] || ["🌡️",""], ik = hk[0];
-      if (!h.is_day[j] && h.weather_code[j] <= 1) ik = "🌙";
-      var y = h.precipitation_probability[j];
-      sh += '<div class="saat' + (j === i0 ? ' simdi' : '') + '" title="' + hk[1] + '">' + (j === i0 ? "Şimdi" : h.time[j].slice(11,16))
-        + '<span>' + ik + '</span><b>' + Math.round(h.temperature_2m[j]) + '°</b><i>' + (y >= 20 ? "💧" + y + "%" : "") + '</i></div>';
-    }
-    $("hava-saatlik").innerHTML = sh;
-    /* Yağış, kar, sis veya dondurucu soğukta taksi çağrısı göster */
-    if (c.weather_code >= 45 || c.apparent_temperature <= 0) $("hava-uyari").style.display = "block";
-  }).catch(function(){
-    $("hava-durum").textContent = "Hava durumu şu an alınamadı";
-  });
-})();
-
-/* Sivas haberleri – yerel gazetelerin WordPress API'si (resimli), sırayla denenir; hiçbiri olmazsa Google Haberler (resimsiz) */
-(function(){
-  var liste = document.getElementById("haberler"), ADET = 5;
-  function kacis(s){var e=document.createElement("span");e.textContent=s;return e.innerHTML}
-  function coz(s){var t=document.createElement("textarea");t.innerHTML=s;return t.value}
-  function guvenli(u){return /^https:\/\//.test(u||"") ? u : ""}
-  function zaman(d){
-    if (isNaN(d)) return "";
-    var dk = Math.round((Date.now() - d) / 60000);
-    if (dk < 60) return Math.max(dk,1) + " dk önce";
-    if (dk < 1440) return Math.round(dk/60) + " saat önce";
-    return d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
-  }
-  function ciz(ogeler){
-    liste.innerHTML = ogeler.slice(0,ADET).map(function(h){
-      var resim = h.resim ? '<img class="h-resim" src="' + kacis(h.resim) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=h-yok>📰</span>\'">' : '<span class="h-yok">📰</span>';
-      return '<li><a href="' + kacis(h.link || "#") + '" target="_blank" rel="noopener nofollow">' + resim
-        + '<span class="h-metin"><b>' + kacis(h.baslik) + '</b><small>' + kacis([h.kaynak, zaman(h.tarih)].filter(Boolean).join(" · ")) + '</small></span></a></li>';
-    }).join("");
-  }
-  var KAYNAKLAR = [["buyuksivas.com","Büyük Sivas"],["sivasaktuel.com","Sivas Aktüel"],["sivashaber.com.tr","Sivas Haber"]];
-  function wp(i){
-    i = i || 0;
-    if (i >= KAYNAKLAR.length) return Promise.reject();
-    var alan = KAYNAKLAR[i][0], ad = KAYNAKLAR[i][1];
-    var c = new AbortController(); setTimeout(function(){c.abort()}, 7000);
-    return fetch("https://" + alan + "/wp-json/wp/v2/posts?per_page=" + ADET + "&_embed=wp:featuredmedia&_fields=title,link,date_gmt,_links,_embedded", {signal: c.signal})
-      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
-      .then(function(d){
-        if (!d.length) throw 0;
-        return d.map(function(p){
-          var m = (p._embedded && p._embedded["wp:featuredmedia"] || [])[0] || {};
-          var b = m.media_details && m.media_details.sizes || {};
-          return { baslik: coz(p.title.rendered), link: guvenli(p.link),
-                   resim: guvenli((b.medium || b.thumbnail || {}).source_url || m.source_url),
-                   kaynak: ad, tarih: new Date(p.date_gmt + "Z") };
-        });
-      })
-      .then(function(o){ document.getElementById("haber-tumu").href = "https://" + alan; return o; })
-      .catch(function(){ return wp(i + 1); });
-  }
-  function google(){
-    return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss/search?q=Sivas&hl=tr&gl=TR&ceid=TR:tr"))
-      .then(function(r){return r.json()})
-      .then(function(d){
-        if (d.status !== "ok" || !d.items || !d.items.length) throw 0;
-        document.getElementById("haber-tumu").href = "https://news.google.com/search?q=Sivas&hl=tr&gl=TR&ceid=TR:tr";
-        return d.items.map(function(h){
-          var p = h.title.lastIndexOf(" - ");
-          return { baslik: p > 0 ? h.title.slice(0,p) : h.title, kaynak: p > 0 ? h.title.slice(p+3) : "",
-                   link: guvenli(h.link), resim: "", tarih: new Date(h.pubDate.replace(" ","T") + "Z") };
-        }).sort(function(a,b){return b.tarih - a.tarih});
-      });
-  }
-  wp(0).catch(google).then(ciz).catch(function(){
-    liste.innerHTML = '<li class="yukleniyor">Haberler şu an yüklenemedi. Aşağıdaki bağlantıdan güncel Sivas haberlerine ulaşabilirsiniz.</li>';
-  });
-})();
-/* Google Ads dönüşüm ölçümü: telefon ve WhatsApp bağlantılarına tıklamalar */
-(function(){
-  var DONUSUM = {
-    tel: "AW-17774442106/lQhOCNr748EdEPrswZtC",   /* Telefon tıklaması */
-    wa:  "AW-17774442106/RtSKCN3748EdEPrswZtC"    /* WhatsApp tıklaması */
-  };
-  document.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || typeof gtag !== "function") return;
-    var h = a.getAttribute("href");
-    var hedef = /^tel:/i.test(h) ? DONUSUM.tel : (/^https:\/\/wa\.me\//i.test(h) ? DONUSUM.wa : null);
-    if (hedef) gtag("event", "conversion", { send_to: hedef, transport_type: "beacon" });
-  }, true);
-})();
-</script>
+<script src="/js/site.js" defer></script>
 
 </body>
 </html>
