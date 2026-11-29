@@ -6,7 +6,8 @@
   document.querySelectorAll("#galeri-izgara a").forEach(function(a){
     a.addEventListener("click", function(e){ e.preventDefault(); isikImg.src = a.getAttribute("href"); isikImg.alt = (a.querySelector("img")||{}).alt || ""; isik.classList.add("acik"); });
   });
-  function kapat(){ isik.classList.remove("acik"); isikImg.removeAttribute("src"); }
+  var BOS = isikImg.getAttribute("src");
+  function kapat(){ isik.classList.remove("acik"); isikImg.src = BOS; }
   isik.addEventListener("click", kapat);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") kapat(); });
 })();
