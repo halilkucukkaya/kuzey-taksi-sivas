@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://buyuksivas.com https://www.buyuksivas.com https://sivasaktuel.com https://www.sivasaktuel.com https://sivashaber.com.tr https://www.sivashaber.com.tr https://api.rss2json.com https://*.google.com https://*.google.com.tr https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.googlesyndication.com; frame-src https://www.google.com https://maps.google.com https://*.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://buyuksivas.com https://www.buyuksivas.com https://sivasaktuel.com https://www.sivasaktuel.com https://sivashaber.com.tr https://www.sivashaber.com.tr https://api.rss2json.com https://*.google.com https://*.google.com.tr https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.googlesyndication.com; frame-src https://www.google.com https://maps.google.com https://*.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 <!-- Google etiketi (Google Ads – Kuzey Taksi) -->
@@ -326,7 +326,7 @@
   @media(max-width:860px){.bugun-izgara{grid-template-columns:1fr}}
 
   /* ===== Yorumlar + galeri ===== */
-  .yorum-izgara{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+  .yorum-izgara{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
   .yorumlar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .yorum{background:#fff;border:1px solid var(--cizgi);border-radius:var(--r);padding:22px}
   .yorum:nth-child(3n+1){background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
@@ -338,16 +338,15 @@
   .google-kart{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--cizgi);border-radius:16px;padding:14px 18px;box-shadow:var(--golge)}
   .google-kart b{display:block}
   .google-kart small{color:var(--soluk)}
-  .galeri{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 240px;gap:14px}
-  .galeri a{display:block;position:relative;border-radius:var(--r);overflow:hidden;background:var(--kagit2)}
-  .galeri a:first-child{grid-row:span 2}
+  .galeri{display:block;height:100%;min-height:420px}
+  .galeri a{display:block;position:relative;height:100%;min-height:420px;border-radius:var(--r);overflow:hidden;background:var(--kagit2)}
   .galeri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-  .galeri a:first-child img{object-position:center 75%}
+  .galeri img{object-position:center 70%}
   .galeri a:hover img{transform:scale(1.04)}
   .isik{position:fixed;inset:0;background:rgba(10,12,18,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
   .isik.acik{display:flex}
   .isik img{max-width:100%;max-height:100%;border-radius:12px}
-  @media(max-width:960px){.yorum-izgara{grid-template-columns:1fr}.galeri{grid-template-rows:200px 200px}}
+  @media(max-width:960px){.yorum-izgara{grid-template-columns:1fr}.galeri,.galeri a{min-height:0;height:460px}}
   @media(max-width:560px){.yorumlar{grid-template-columns:1fr}}
 
   /* ===== Gezi: yatay kaydırmalı ===== */
@@ -404,7 +403,7 @@
 
   /* ===== Kapanış ===== */
   .cta{position:relative;color:#fff;text-align:center;padding:120px 0;background:var(--murekkep);overflow:hidden}
-  .cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(255,196,0,.22),transparent 60%)}
   .cta .kap{position:relative}
   .cta h2{font-size:clamp(2.2rem,5vw,3.8rem)}
   .cta p{color:#d7dce6;margin:14px 0 30px;font-size:1.1rem}
@@ -774,8 +773,6 @@
         </div>
         <div class="galeri" id="galeri-izgara" aria-label="Galeri">
           <a href="img/galeri-1.jpg"><img src="img/galeri-1-800.webp" alt="Kuzey Taksi Sivas aracı, Sivas Garı önünde" loading="lazy" decoding="async" width="800" height="1067"></a>
-          <a href="img/galeri-2.jpg"><img src="img/galeri-2-640.webp" alt="Sivas yazısı, şehir merkezi" loading="lazy" decoding="async" width="640" height="480"></a>
-          <a href="img/galeri-3.jpg"><img src="img/galeri-3-640.webp" alt="Kuzey Taksi logosu" loading="lazy" decoding="async" width="640" height="640"></a>
         </div>
       </div>
     </div>
@@ -943,7 +940,6 @@
   </section>
 
   <section class="cta">
-    <img src="img/slayt/sivas-gece-800.webp" srcset="img/slayt/sivas-gece-800.webp 800w, img/slayt/sivas-gece.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1600" height="1200">
     <div class="kap">
       <h2>Ücreti gördünüz. Şimdi yola çıkalım.</h2>
       <p>7 gün 24 saat · Sivas Merkez ve çevresi</p>
