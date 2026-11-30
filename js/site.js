@@ -146,6 +146,6 @@
   var el = document.getElementById("durum-saat");
   if (!el) return;
   var f = new Intl.DateTimeFormat("tr-TR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul"});
-  function guncelle(){ el.textContent = "Saat " + f.format(new Date()); el.hidden = false; }
+  function guncelle(){ el.textContent = f.format(new Date()); el.hidden = false; }
   guncelle(); setInterval(guncelle, 30000);
 })();
