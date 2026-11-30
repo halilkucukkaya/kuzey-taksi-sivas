@@ -32,38 +32,56 @@
     + "&hourly=temperature_2m,weather_code,precipitation_probability,is_day"
     + "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&forecast_days=5";
   function $(id){return document.getElementById(id)}
-  fetch(url).then(function(r){return r.json()}).then(function(d){
-    var c = d.current, k = KOD[c.weather_code] || ["🌡️",""];
-    $("hava-ikon").textContent = k[0];
-    $("hava-derece").textContent = Math.round(c.temperature_2m) + "°";
-    $("hava-durum").textContent = k[1];
-    $("hava-his").textContent = Math.round(c.apparent_temperature) + "°";
-    $("hava-nem").textContent = c.relative_humidity_2m + "%";
-    $("hava-ruzgar").textContent = Math.round(c.wind_speed_10m) + " km/s";
-    $("hava-saat").textContent = "Güncelleme " + c.time.slice(11,16);
-    var html = "";
-    d.daily.time.forEach(function(t,i){
-      var g = i === 0 ? "Bugün" : GUN[new Date(t + "T12:00:00").getDay()];
-      var kk = KOD[d.daily.weather_code[i]] || ["🌡️",""];
-      html += '<div class="gun">' + g + '<span>' + kk[0] + '</span><b>' + Math.round(d.daily.temperature_2m_max[i]) + '°</b> / ' + Math.round(d.daily.temperature_2m_min[i]) + '°</div>';
+  /* Dış veriden gelen hiçbir değer HTML olarak yorumlanmaz: öğeler DOM API'siyle kurulur */
+  function el(etiket, sinif, yazi){ var e = document.createElement(etiket); if (sinif) e.className = sinif; if (yazi != null) e.textContent = yazi; return e; }
+  function derece(x){ var n = Math.round(Number(x)); return isFinite(n) ? n + "°" : "--°"; }
+  function yukle(){
+    var c0 = new AbortController(); setTimeout(function(){ c0.abort(); }, 10000);
+    fetch(url, {signal: c0.signal, credentials: "omit", cache: "no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+      var c = d.current, k = KOD[c.weather_code] || ["🌡️",""];
+      $("hava-ikon").textContent = k[0];
+      $("hava-derece").textContent = derece(c.temperature_2m);
+      $("hava-durum").textContent = k[1];
+      $("hava-his").textContent = derece(c.apparent_temperature);
+      $("hava-nem").textContent = Math.round(Number(c.relative_humidity_2m)) + "%";
+      $("hava-ruzgar").textContent = Math.round(Number(c.wind_speed_10m)) + " km/s";
+      $("hava-saat").textContent = "Güncelleme " + String(c.time).slice(11,16).replace(/[^0-9:]/g, "");
+      var gunler = document.createDocumentFragment();
+      d.daily.time.forEach(function(t,i){
+        var kk = KOD[d.daily.weather_code[i]] || ["🌡️",""];
+        var g = el("div", "gun", i === 0 ? "Bugün" : GUN[new Date(String(t) + "T12:00:00").getDay()] || "");
+        g.appendChild(el("span", null, kk[0]));
+        g.appendChild(el("b", null, derece(d.daily.temperature_2m_max[i])));
+        g.appendChild(document.createTextNode(" / " + derece(d.daily.temperature_2m_min[i])));
+        gunler.appendChild(g);
+      });
+      $("hava-gunler").replaceChildren(gunler);
+      /* Saatlik: şu anki saatten itibaren 12 saat */
+      var h = d.hourly, bas = String(c.time).slice(0,13), i0 = Math.max(0, h.time.findIndex(function(t){return String(t).slice(0,13) === bas}));
+      var saatler = document.createDocumentFragment();
+      for (var j = i0; j < Math.min(i0 + 12, h.time.length); j++) {
+        var hk = KOD[h.weather_code[j]] || ["🌡️",""], ik = hk[0];
+        if (!h.is_day[j] && h.weather_code[j] <= 1) ik = "🌙";
+        var y = Number(h.precipitation_probability[j]);
+        var kutu = el("div", "saat" + (j === i0 ? " simdi" : ""), j === i0 ? "Şimdi" : String(h.time[j]).slice(11,16).replace(/[^0-9:]/g, ""));
+        kutu.title = hk[1];
+        kutu.appendChild(el("span", null, ik));
+        kutu.appendChild(el("b", null, derece(h.temperature_2m[j])));
+        kutu.appendChild(el("i", null, y >= 20 ? "💧" + Math.round(y) + "%" : ""));
+        saatler.appendChild(kutu);
+      }
+      $("hava-saatlik").replaceChildren(saatler);
+      /* Yağış, kar, sis veya dondurucu soğukta taksi çağrısı göster */
+      $("hava-uyari").style.display = (c.weather_code >= 45 || c.apparent_temperature <= 0) ? "block" : "none";
+    }).catch(function(){
+      if ($("hava-derece").textContent === "--°") $("hava-durum").textContent = "Hava durumu şu an alınamadı";
     });
-    $("hava-gunler").innerHTML = html;
-    /* Saatlik: şu anki saatten itibaren 12 saat */
-    var h = d.hourly, bas = c.time.slice(0,13), i0 = Math.max(0, h.time.findIndex(function(t){return t.slice(0,13) === bas}));
-    var sh = "";
-    for (var j = i0; j < Math.min(i0 + 12, h.time.length); j++) {
-      var hk = KOD[h.weather_code[j]] || ["🌡️",""], ik = hk[0];
-      if (!h.is_day[j] && h.weather_code[j] <= 1) ik = "🌙";
-      var y = h.precipitation_probability[j];
-      sh += '<div class="saat' + (j === i0 ? ' simdi' : '') + '" title="' + hk[1] + '">' + (j === i0 ? "Şimdi" : String(h.time[j]).slice(11,16).replace(/[^0-9:]/g, ""))
-        + '<span>' + ik + '</span><b>' + Math.round(h.temperature_2m[j]) + '°</b><i>' + (y >= 20 ? "💧" + Math.round(y) + "%" : "") + '</i></div>';
-    }
-    $("hava-saatlik").innerHTML = sh;
-    /* Yağış, kar, sis veya dondurucu soğukta taksi çağrısı göster */
-    if (c.weather_code >= 45 || c.apparent_temperature <= 0) $("hava-uyari").style.display = "block";
-  }).catch(function(){
-    $("hava-durum").textContent = "Hava durumu şu an alınamadı";
-  });
+  }
+  yukle();
+  /* Sayfa açık kaldıkça 15 dakikada bir, sekmeye geri dönüldüğünde de hemen yenile */
+  var son = Date.now();
+  setInterval(function(){ if (!document.hidden) { yukle(); son = Date.now(); } }, 15 * 60000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && Date.now() - son > 10 * 60000) { yukle(); son = Date.now(); } });
 })();
 
 /* Sivas haberleri: yerel gazetelerin WordPress API'si (resimli), sırayla denenir; hiçbiri olmazsa Google Haberler (resimsiz).
@@ -112,7 +130,7 @@
     if (i >= KAYNAKLAR.length) return Promise.reject();
     var alan = KAYNAKLAR[i][0], ad = KAYNAKLAR[i][1];
     var c = new AbortController(); setTimeout(function(){ c.abort(); }, 7000);
-    return fetch("https://" + alan + "/wp-json/wp/v2/posts?per_page=" + ADET + "&_embed=wp:featuredmedia&_fields=title,link,date_gmt,_links,_embedded", {signal: c.signal, credentials: "omit", referrerPolicy: "no-referrer"})
+    return fetch("https://" + alan + "/wp-json/wp/v2/posts?per_page=" + ADET + "&_embed=wp:featuredmedia&_fields=title,link,date_gmt,_links,_embedded", {signal: c.signal, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store"})
       .then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(d){
         if (!Array.isArray(d) || !d.length) throw 0;
@@ -125,7 +143,7 @@
       .catch(function(){ return wp(i + 1); });
   }
   function google(){
-    return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss/search?q=Sivas&hl=tr&gl=TR&ceid=TR:tr"), {credentials: "omit", referrerPolicy: "no-referrer"})
+    return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss/search?q=Sivas&hl=tr&gl=TR&ceid=TR:tr"), {credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store"})
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.status !== "ok" || !d.items || !d.items.length) throw 0;
@@ -136,9 +154,17 @@
         }).sort(function(a,b){ return b.tarih - a.tarih; });
       });
   }
-  wp(0).catch(google).then(ciz).catch(function(){
-    liste.replaceChildren(el("li", "yukleniyor", "Haberler şu an yüklenemedi. Aşağıdaki bağlantıdan güncel Sivas haberlerine ulaşabilirsiniz."));
-  });
+  var yuklendi = false;
+  function haberYukle(){
+    wp(0).catch(google).then(function(o){ ciz(o); yuklendi = true; }).catch(function(){
+      /* Yenileme başarısızsa eldeki haberler kalsın */
+      if (!yuklendi) liste.replaceChildren(el("li", "yukleniyor", "Haberler şu an yüklenemedi. Aşağıdaki bağlantıdan güncel Sivas haberlerine ulaşabilirsiniz."));
+    });
+  }
+  haberYukle();
+  var sonH = Date.now();
+  setInterval(function(){ if (!document.hidden) { haberYukle(); sonH = Date.now(); } }, 15 * 60000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && Date.now() - sonH > 10 * 60000) { haberYukle(); sonH = Date.now(); } });
 })();
 
 /* Üst bölümdeki canlı "Şu an açık" rozeti: Türkiye saatini gösterir */

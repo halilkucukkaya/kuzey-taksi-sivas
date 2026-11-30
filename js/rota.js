@@ -4,9 +4,12 @@
 (function(){
   var kaynak = document.getElementById("rota-veri");
   if (!kaynak) return;
-  var V = JSON.parse(kaynak.textContent), T = V.tarife;
+  var V;
+  try { V = JSON.parse(kaynak.textContent); } catch (e) { return; }
+  if (!V || !V.tarife || !Array.isArray(V.noktalar)) return;
+  var T = V.tarife;
   var sira = {}; V.noktalar.forEach(function(n, i){ sira[n.id] = i; });
-  var TEL = "tel:+905532450454", WA = "https://wa.me/905532450454?text=";
+  var WA = "https://wa.me/905532450454?text=";
 
   function ucret(km){ return Math.max(T.asgari, Math.round((T.acilis + T.km * km) / 10) * 10); }
   function tl(n){ return n.toLocaleString("tr-TR"); }
@@ -16,7 +19,9 @@
   var nereden = $("nereden"), nereye = $("nereye"), tutar = $("tutar");
   if (!nereden || !nereye) return;
   var azalt = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var gosterilen = null, anim = 0;
+  var gosterilen = null, anim = 0, duyuru = $("metre-duyuru"), ilk = true;
+  /* Ekran okuyucuya sayan rakamlar yerine tek bir özet söylenir (sayfa açılışında değil, seçim değişince) */
+  function duyur(m){ if (duyuru && !ilk) duyuru.textContent = m; }
 
   /* Taksimetre gibi sayarak artan ücret */
   function say(hedef){
@@ -39,6 +44,7 @@
 
   function hesapla(){
     var a = nereden.value, b = nereye.value, i = sira[a], j = sira[b];
+    if (i == null || j == null) return;
     var na = V.noktalar[i], nb = V.noktalar[j];
     var km = V.km[i][j], dk = V.dk[i][j];
     var ad = function(n){ return n.id === "meydan" ? "Sivas merkez" : n.kisa; };
@@ -47,6 +53,8 @@
       cancelAnimationFrame(anim); gosterilen = null;
       tutar.classList.add("metin"); tutar.textContent = "Farklı bir varış seçin";
       $("mesafe").textContent = "0"; $("sure").textContent = "0 dk"; $("dokum").textContent = "";
+      mesaj = "Merhaba, taksi istiyorum.";
+      duyur("Nereden ve nereye aynı. Farklı bir varış seçin.");
     } else if (na.sehir && nb.sehir) {
       say(ucret(km));
       $("mesafe").textContent = ondalik(km); $("sure").textContent = dk + " dk";
@@ -54,6 +62,7 @@
         ? "Kısa mesafe: indi-bindi ücreti " + T.asgari + " ₺ uygulanır."
         : T.acilis + " ₺ açılış + " + ondalik(km) + " km × " + T.km + " ₺";
       mesaj += " Sitede tahmini ücret " + tl(ucret(km)) + " ₺ görünüyor.";
+      duyur(ad(na) + " – " + ad(nb) + ": tahmini ücret " + tl(ucret(km)) + " lira, " + ondalik(km) + " kilometre, yaklaşık " + dk + " dakika.");
     } else {
       cancelAnimationFrame(anim); gosterilen = null;
       tutar.classList.add("metin"); tutar.textContent = "Fiyat önceden bildirilir";
@@ -61,6 +70,7 @@
       $("sure").textContent = dk >= 60 ? Math.floor(dk / 60) + " sa" + (dk % 60 ? " " + dk % 60 + " dk" : "") : dk + " dk";
       $("dokum").textContent = "Şehirlerarası yolculukta ücret taksimetreyle değil, yola çıkmadan konuşularak belirlenir.";
       mesaj = "Merhaba, " + ad(na) + " → " + ad(nb) + " yolculuğu için fiyat almak istiyorum.";
+      duyur(ad(na) + " – " + ad(nb) + ": " + $("mesafe").textContent + " kilometre, yaklaşık " + $("sure").textContent + ". Fiyat önceden bildirilir.");
     }
     $("metre-wa").href = WA + encodeURIComponent(mesaj);
     document.querySelectorAll(".hizli button").forEach(function(b2){
@@ -92,7 +102,7 @@
     sec(l.getAttribute("data-a"), l.getAttribute("data-b"), true);
     if (history.replaceState) history.replaceState(null, "", "#hesapla");
   });
-  hesapla();
+  hesapla(); ilk = false;
 
   /* Güzergâh sekmeleri (ok tuşlarıyla da gezilebilir) */
   var sekmeler = Array.prototype.slice.call(document.querySelectorAll('.sekmeler [role="tab"]'));

@@ -128,6 +128,7 @@
   .bas{margin-bottom:44px}
   .bas-yan{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
   .num{font-variant-numeric:tabular-nums}
+  .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .buyuk-baslik{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:-.05em}
 
   /* Butonlar */
@@ -151,7 +152,7 @@
   header nav a:hover{background:var(--kagit2);color:var(--murekkep)}
   .ust-tel{padding:11px 18px;font-size:.95rem}
   @media(max-width:1060px){header nav{display:none}}
-  @media(max-width:520px){.ust-tel span{display:none}.ust-tel{padding:11px 13px}}
+  @media(max-width:520px){.ust-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ust-tel{padding:11px 13px}}
 
   /* ===== Hero: ücret hesaplayıcı ===== */
   .hero{padding:56px 0 88px;position:relative;overflow:hidden}
@@ -163,7 +164,7 @@
   .durum b{color:#15803d;letter-spacing:.04em}
   .durum-saat{display:inline-flex;align-items:center;gap:7px;background:#dcfce7;color:#15803d;font-weight:800;font-size:1.12rem;letter-spacing:.01em;padding:3px 12px 3px 9px;border-radius:999px;margin:-2px -8px -2px 2px;font-variant-numeric:tabular-nums}
   .durum-saat[hidden]{display:none}
-  .durum-saat::before{content:"";width:19px;height:19px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+  .durum-saat::before{content:"";width:19px;height:19px;background:currentColor;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
   @keyframes nabiz{70%{box-shadow:0 0 0 9px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
   .hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:.98;letter-spacing:-.05em;font-weight:800;margin:22px 0 22px}
   .hero h1 em{font-style:normal;display:block;color:var(--murekkep);position:relative}
@@ -418,6 +419,7 @@
   footer li{padding:4px 0}
   footer a:hover{color:var(--sari)}
   footer .logo{color:#fff;margin-bottom:14px}
+  footer .logo small{color:#aab3c5}
   .telif{border-top:1px solid #1f2737;margin-top:40px;padding-top:24px;font-size:.82rem;color:#7b8498}
   @media(max-width:860px){.alt-izgara{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.alt-izgara{grid-template-columns:1fr}}
@@ -550,7 +552,7 @@
 
 <header>
   <div class="kap">
-    <a href="#" class="logo" aria-label="Kuzey Taksi Sivas, sayfa başı">
+    <a href="#" class="logo">
       <span class="logo-ikon"><svg width="22" height="22"><use href="#i-taksi"/></svg></span>
       <span>Kuzey Taksi<small>SİVAS · 7/24</small></span>
     </a>
@@ -601,7 +603,8 @@
           <button type="button" class="takas" id="takas" aria-label="Nereden ve nereye yer değiştir"><svg width="20" height="20"><use href="#i-takas"/></svg></button>
           <div><label for="nereye">Nereye</label><select id="nereye"><optgroup label="Şehir içi"><option value="meydan">Şehir merkezi</option><option value="otogar">Otogar</option><option value="gar">YHT Garı</option><option value="havalimani" selected>Havalimanı</option><option value="kampus">Üniversite</option><option value="cuh">CÜ Hastanesi</option><option value="numune">Numune Hastanesi</option><option value="devlet">Devlet Hastanesi</option><option value="primemall">Primemall AVM</option><option value="pasabahce">Paşabahçe</option><option value="osb">OSB</option><option value="cermik">Sıcak Çermik</option></optgroup><optgroup label="İlçe ve iller"><option value="hafik">Hafik</option><option value="yildizeli">Yıldızeli</option><option value="zara">Zara</option><option value="kangal">Kangal</option><option value="sarkisla">Şarkışla</option><option value="divrigi">Divriği</option><option value="gurun">Gürün</option><option value="tokat">Tokat</option><option value="kayseri">Kayseri</option></optgroup></select></div>
         </div>
-        <div class="ekran" aria-live="polite">
+        <div class="ekran">
+          <p class="gizli" id="metre-duyuru" aria-live="polite"></p>
           <small>TAHMİNİ ÜCRET</small>
           <div class="tutar num" id="tutar">1.720<span class="pb">₺</span></div>
           <div class="ekran-alt">
@@ -713,7 +716,7 @@
             <span>Rüzgâr <b id="hava-ruzgar">-- km/s</b></span>
           </div>
           <div class="hava-baslik">Saatlik tahmin</div>
-          <div class="hava-saatlik" id="hava-saatlik"></div>
+          <div class="hava-saatlik" id="hava-saatlik" tabindex="0" role="region" aria-label="Saatlik hava tahmini"></div>
           <div class="hava-gunler" id="hava-gunler"></div>
           <div class="hava-uyari" id="hava-uyari">Hava kötü, ıslanmayın, üşümeyin. <a href="tel:+905532450454">Kapınıza taksi çağırın →</a></div>
         </div>
@@ -773,7 +776,7 @@
           <figcaption class="kim">Mahmut Hüseyin Gülmez<small>Google yorumu</small></figcaption>
         </figure>
         </div>
-        <div class="galeri" id="galeri-izgara" aria-label="Galeri">
+        <div class="galeri" id="galeri-izgara">
           <a href="img/galeri-1.jpg"><img src="img/galeri-1-800.webp" alt="Kuzey Taksi Sivas aracı, Sivas Garı önünde" loading="lazy" decoding="async" width="800" height="1067"></a>
         </div>
       </div>
@@ -791,7 +794,7 @@
         </div>
         <div class="gezi-ok"><button type="button" id="gezi-geri" aria-label="Önceki yerler">←</button><button type="button" id="gezi-ileri" aria-label="Sonraki yerler">→</button></div>
       </div>
-      <div class="gezi-izgara" id="gezi-izgara" tabindex="0" aria-label="Gezilecek yerler, yatay kaydırılabilir">
+      <div class="gezi-izgara" id="gezi-izgara" tabindex="0" role="region" aria-label="Gezilecek yerler, yatay kaydırılabilir">
 <article class="gezi-kart">
           <div class="gezi-foto"><img src="img/gezi/divrigi-600.webp" srcset="img/gezi/divrigi-400.webp 400w, img/gezi/divrigi-600.webp 600w" sizes="(max-width:640px) 80vw, 320px" decoding="async" alt="Divriği Ulu Camii ve Darüşşifası, Divriği – Sivas" loading="lazy" width="900" height="600"><span class="gezi-yer">Divriği</span></div>
           <div class="gezi-ic">
@@ -980,10 +983,10 @@
 
 <div class="isik" id="isik" role="dialog" aria-label="Büyütülmüş fotoğraf"><img alt="" id="isik-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
 
-<div class="sabit">
+<nav class="sabit" aria-label="Hızlı iletişim">
   <a class="btn btn-sari" href="tel:+905532450454"><svg width="20" height="20"><use href="#i-tel"/></svg>Ara</a>
   <a class="btn btn-yesil" href="https://wa.me/905532450454?text=Merhaba%2C%20taksi%20istiyorum.%20Konumum%3A" rel="nofollow"><svg width="20" height="20"><use href="#i-wa"/></svg>WhatsApp</a>
-</div>
+</nav>
 
 <script type="application/json" id="rota-veri">{"tarife":{"acilis":70,"km":70,"asgari":200},"noktalar":[{"id":"meydan","ad":"Şehir merkezi (Cumhuriyet Meydanı)","kisa":"Şehir merkezi","sehir":true},{"id":"otogar","ad":"Sivas Otogarı","kisa":"Otogar","sehir":true},{"id":"gar","ad":"Sivas Garı (YHT)","kisa":"YHT Garı","sehir":true},{"id":"havalimani","ad":"Nuri Demirağ Sivas Havalimanı","kisa":"Havalimanı","sehir":true},{"id":"kampus","ad":"Cumhuriyet Üniversitesi Kampüsü","kisa":"Üniversite","sehir":true},{"id":"cuh","ad":"Cumhuriyet Üniv. Tıp Fakültesi Hastanesi","kisa":"CÜ Hastanesi","sehir":true},{"id":"numune","ad":"Sivas Numune Hastanesi","kisa":"Numune Hastanesi","sehir":true},{"id":"devlet","ad":"Sivas Devlet Hastanesi","kisa":"Devlet Hastanesi","sehir":true},{"id":"primemall","ad":"Primemall AVM","kisa":"Primemall AVM","sehir":true},{"id":"pasabahce","ad":"Paşabahçe Mesire Alanı","kisa":"Paşabahçe","sehir":true},{"id":"osb","ad":"Organize Sanayi Bölgesi","kisa":"OSB","sehir":true},{"id":"cermik","ad":"Sıcak Çermik Kaplıcası","kisa":"Sıcak Çermik","sehir":true},{"id":"hafik","ad":"Hafik","kisa":"Hafik","sehir":false},{"id":"yildizeli","ad":"Yıldızeli","kisa":"Yıldızeli","sehir":false},{"id":"zara","ad":"Zara","kisa":"Zara","sehir":false},{"id":"kangal","ad":"Kangal","kisa":"Kangal","sehir":false},{"id":"sarkisla","ad":"Şarkışla","kisa":"Şarkışla","sehir":false},{"id":"divrigi","ad":"Divriği","kisa":"Divriği","sehir":false},{"id":"gurun","ad":"Gürün","kisa":"Gürün","sehir":false},{"id":"tokat","ad":"Tokat","kisa":"Tokat","sehir":false},{"id":"kayseri","ad":"Kayseri","kisa":"Kayseri","sehir":false}],"km":[[0.0,3.2,2.2,23.6,7.1,6.3,3.2,1.3,3.6,6.5,27.6,29.9,36.9,47.9,71.3,87.7,83.0,170.4,135.0,106.0,197.7],[2.9,0.0,2.5,24.0,5.7,3.7,2.7,1.5,3.1,9.3,26.3,30.3,37.9,48.3,72.3,86.3,81.6,169.1,133.6,106.4,196.3],[1.6,2.0,0.0,22.6,5.9,5.1,4.0,0.9,2.7,8.0,26.4,28.9,39.2,47.0,73.6,86.5,81.7,169.2,133.8,105.0,196.5],[23.7,23.7,22.2,0.0,27.8,26.7,25.7,22.9,21.3,29.6,48.3,34.4,60.8,52.4,95.3,108.4,103.6,191.1,155.7,110.5,218.4],[7.5,4.8,7.1,27.8,0.0,1.4,5.5,6.1,6.9,13.9,24.2,34.1,40.7,52.1,75.1,84.3,79.6,167.1,131.6,110.2,194.3],[6.5,4.1,6.1,26.9,1.4,0.0,5.1,5.1,6.0,13.0,24.7,33.2,40.2,51.3,74.7,84.8,80.1,167.5,132.1,109.3,194.8],[3.9,3.7,5.6,26.5,7.8,5.8,0.0,4.6,5.6,10.2,28.3,32.7,36.5,50.8,71.0,88.4,83.7,171.1,135.7,108.8,198.4],[1.0,1.8,1.7,23.1,5.7,4.9,4.0,0.0,3.1,7.4,26.2,29.4,39.0,47.4,73.5,86.3,81.6,169.0,133.6,105.5,196.3],[3.9,3.1,2.4,21.8,7.2,6.2,5.1,3.2,0.0,10.2,27.7,28.1,40.3,46.1,74.8,87.8,83.1,170.6,135.1,104.2,197.8],[6.5,9.5,8.5,29.9,13.4,12.6,8.8,7.7,10.0,0.0,33.9,36.2,41.6,54.2,76.1,94.0,89.3,176.8,141.3,112.3,204.0],[28.9,26.1,28.5,49.1,23.9,25.6,28.4,27.5,28.2,35.2,0.0,55.4,63.5,73.4,98.0,78.0,73.3,160.8,125.3,131.5,188.0],[29.8,29.8,28.4,34.4,33.9,32.9,31.8,29.1,27.5,35.8,54.4,0.0,67.0,21.5,101.5,114.5,74.0,197.3,161.8,79.6,188.7],[36.6,37.9,39.9,60.7,42.0,40.1,36.0,38.9,39.8,41.5,62.6,67.0,0.0,85.1,35.3,122.6,117.9,137.8,169.9,143.1,232.6],[48.2,48.2,46.7,52.7,52.3,51.2,50.2,47.4,45.8,54.1,72.8,21.4,85.3,0.0,119.8,132.9,88.6,215.6,180.2,59.2,203.3],[71.1,72.5,74.4,95.3,76.6,74.6,70.5,73.4,74.4,76.0,97.1,101.5,35.2,119.6,0.0,157.1,152.4,106.7,204.5,177.6,267.1],[87.7,85.0,87.3,108.0,82.8,84.5,87.2,86.3,87.1,94.1,76.7,114.2,122.4,132.3,156.9,0.0,127.6,82.6,74.6,190.3,242.3],[83.4,80.7,83.0,103.7,78.5,80.2,83.0,82.0,82.8,89.8,72.4,73.7,118.1,88.6,152.6,127.4,0.0,210.2,170.5,146.6,116.2],[170.5,167.8,170.1,190.8,165.6,167.3,170.0,169.1,169.9,176.9,159.5,197.0,137.8,215.1,106.7,82.7,210.4,0.0,157.4,273.1,325.1],[135.1,132.4,134.7,155.4,130.2,131.9,134.6,133.7,134.5,141.5,124.1,161.6,169.8,179.7,204.3,74.6,170.5,157.3,0.0,237.7,192.7],[106.0,106.0,104.6,110.5,110.1,109.0,108.0,105.3,103.6,111.9,130.6,79.2,143.1,59.2,177.6,190.7,146.4,273.4,238.0,0.0,261.1],[197.2,194.4,196.7,217.4,192.2,193.9,196.7,195.8,196.5,203.5,186.1,187.4,231.8,202.3,266.3,241.1,115.3,323.9,191.6,260.3,0.0]],"dk":[[3,7,6,38,14,15,9,6,9,14,41,35,30,40,60,70,65,135,110,85,155],[7,3,7,38,13,12,9,6,9,18,40,35,30,40,60,70,65,135,110,85,155],[5,6,3,37,13,13,10,5,8,16,40,35,30,40,60,70,65,135,110,85,155],[38,37,37,3,44,44,39,38,35,48,71,48,55,50,85,95,90,160,135,95,180],[15,12,16,44,3,8,15,15,15,26,42,42,35,45,60,70,65,135,110,90,155],[16,13,16,44,8,3,14,15,15,27,44,41,35,45,60,70,70,140,110,90,155],[11,10,13,41,18,15,3,13,12,21,45,38,30,45,55,70,70,140,115,90,155],[5,6,6,38,13,14,11,3,9,16,40,36,30,40,60,70,65,135,110,85,155],[9,8,8,36,15,15,11,9,3,20,42,33,35,40,60,70,65,140,110,85,155],[14,18,17,48,25,25,18,17,20,3,52,45,40,50,65,80,75,145,120,95,165],[42,39,43,71,41,44,44,42,42,53,3,69,60,70,85,70,70,140,110,115,155],[35,34,34,48,41,41,36,35,32,45,68,3,55,20,80,90,60,160,130,65,150],[30,30,35,55,35,35,30,30,30,40,60,55,0,70,30,95,95,150,135,115,180],[40,40,40,50,45,45,40,40,40,50,70,20,65,0,95,105,70,175,145,50,160],[60,55,60,85,65,60,55,60,60,65,85,80,30,95,0,125,120,130,165,140,210],[70,65,70,95,70,70,70,70,70,80,70,90,95,105,125,0,100,70,65,150,190],[65,65,65,90,65,70,70,65,65,75,70,60,95,70,120,100,0,170,135,115,90],[135,135,135,160,135,140,140,135,135,145,140,160,150,175,130,70,170,0,130,220,255],[110,105,110,135,110,110,110,110,110,120,110,130,135,145,165,60,135,130,0,190,150],[85,85,85,95,90,90,85,85,85,95,115,65,115,50,140,150,115,220,190,0,205],[155,150,155,180,150,155,155,155,155,165,155,145,180,160,205,190,90,255,150,205,0]]}</script>
 <script src="/js/rota.js" defer></script>
